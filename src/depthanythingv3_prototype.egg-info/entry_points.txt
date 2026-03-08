@@ -1,0 +1,3 @@
+[console_scripts]
+da3-metric-cli = depthanythingv3.cli:run
+da3-metric-web = depthanythingv3.web:main

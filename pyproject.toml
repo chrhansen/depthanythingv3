@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depthanythingv3-prototype"
+version = "0.1.0"
+description = "Local-first prototype for metric depth estimation with Depth Anything 3."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "addict>=2.4",
+  "einops>=0.8",
+  "gradio>=5.23",
+  "huggingface_hub>=0.29",
+  "imageio>=2.37",
+  "numpy<2",
+  "omegaconf>=2.3",
+  "opencv-python-headless>=4.11",
+  "pillow>=10",
+  "safetensors>=0.5",
+  "torch>=2.6",
+  "torchvision>=0.21",
+  "tqdm>=4.67",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+da3-metric-cli = "depthanythingv3.cli:run"
+da3-metric-web = "depthanythingv3.web:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true
+
+[tool.setuptools.package-data]
+depth_anything_3 = ["configs/*.yaml"]
